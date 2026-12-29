@@ -1,0 +1,689 @@
+
+@import "tailwindcss";
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #f2eee6;
+}
+
+/* Hero text entrance */
+
+.hero-reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  animation: hero-entrance 1s ease forwards;
+}
+
+.reveal-one {
+  animation-delay: 0.3s;
+}
+
+.reveal-two {
+  animation-delay: 0.7s;
+}
+
+.reveal-three {
+  animation-delay: 1.1s;
+}
+
+.reveal-four {
+  animation-delay: 1.5s;
+}
+
+@keyframes hero-entrance {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hero visual frame */
+
+.hero-visual {
+  animation: visual-entrance 1.2s ease 0.5s both;
+}
+
+.visual-frame {
+  width: 100%;
+  aspect-ratio: 5 / 5.5;
+  max-height: 620px;
+  background: #222225;
+  isolation: isolate;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.3s ease, visibility 1.3s ease;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+}
+
+.hero-slide.active img {
+  animation: cinematic-move 6s ease-out forwards;
+}
+
+@keyframes cinematic-move {
+  from {
+    transform: scale(1.08) translateX(0);
+  }
+
+  to {
+    transform: scale(1.16) translateX(-1.5%);
+  }
+}
+
+/* Image shading */
+
+.visual-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.25) 40%,
+    transparent 75%
+  );
+}
+
+/* Captions */
+
+.visual-caption {
+  position: absolute;
+  z-index: 4;
+  bottom: 35px;
+  left: 30px;
+  right: 20px;
+  color: #F2EEE6;
+}
+
+.visual-caption span {
+  display: block;
+  margin-bottom: 12px;
+  color: #00A653;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+}
+
+.visual-caption h2 {
+  margin: 0;
+  font-size: clamp(25px, 3vw, 42px);
+  font-weight: 700;
+}
+
+.visual-caption p {
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+}
+
+/* Progress indicators */
+
+.visual-progress {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.progress-line {
+  display: block;
+  width: 35px;
+  height: 3px;
+  background: rgba(242, 238, 230, 0.25);
+  transition: background 0.5s ease, width 0.5s ease;
+}
+
+.progress-line.active {
+  width: 65px;
+  background: #00A653;
+}
+
+/* Entrance animation */
+
+@keyframes visual-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile layout */
+
+@media (max-width: 767px) {
+  .hero-section {
+    gap: 45px;
+    padding-top: 75px;
+    padding-bottom: 70px;
+  }
+
+  .hero-content,
+  .hero-visual {
+    width: 100%;
+  }
+
+  .visual-frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .visual-caption {
+    bottom: 22px;
+    left: 20px;
+  }
+
+  .visual-caption h2 {
+    font-size: 28px;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal,
+  .hero-visual {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .hero-slide.active img {
+    animation: none;
+  }
+
+  .hero-slide,
+  .progress-line {
+    transition: none;
+  }
+}
+
+/* Portfolio graphic design images */
+
+.design-image {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  min-height: 300px;
+  overflow: hidden;
+  background: #171719;
+}
+
+.design-image img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 560px;
+  object-fit: contain;
+  transition: transform 0.5s ease;
+}
+
+/* Portfolio photography and videography */
+
+.preview-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #252525;
+}
+
+.preview-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.5s ease;
+}
+
+/* Keep the full portrait visible inside a square frame */
+
+.portrait-preview img {
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Hover effects */
+
+.design-card:hover .design-image img,
+.design-card:hover .preview-image img {
+  transform: scale(1.025);
+}
+
+/* Temporary image label */
+
+.image-placeholder {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 7px 10px;
+  color: white;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Portfolio mobile layout */
+
+@media (max-width: 640px) {
+  .design-image {
+    min-height: 240px;
+  }
+
+  .design-image img {
+    max-height: 500px;
+  }
+}
+
+/* SERVICES PAGE — MOTION EFFECTS */
+
+/* Initial reveal state */
+.service-motion {
+  opacity: 0;
+  transform: translateY(45px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Reveal when visible */
+.service-motion.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Image animation */
+.service-image {
+  overflow: hidden;
+  position: relative;
+}
+
+.service-image img {
+  transition:
+    transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.8s ease;
+  filter: brightness(0.85);
+}
+
+.service-image:hover img {
+  transform: scale(1.08);
+  filter: brightness(1);
+}
+
+/* Subtle image overlay */
+.service-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.25),
+    transparent 55%
+  );
+  opacity: 0.7;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.service-image:hover::after {
+  opacity: 0;
+}
+
+/* Text hover movement */
+.service-content h3 {
+  transition: color 0.4s ease, transform 0.4s ease;
+}
+
+.service-content:hover h3 {
+  color: #00A653;
+  transform: translateX(5px);
+}
+
+/* Service number accent */
+.service-number {
+  display: inline-block;
+  transition: transform 0.4s ease, letter-spacing 0.4s ease;
+}
+
+.service-content:hover .service-number {
+  transform: translateX(5px);
+  letter-spacing: 0.18em;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .service-motion {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .service-image img,
+  .service-content h3,
+  .service-number {
+    transition: none;
+  }
+}
+
+/* SERVICES PAGE MOTION */
+
+.service-motion,
+.service-heading {
+  opacity: 0;
+  transform: translateY(45px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.service-motion.is-visible,
+.service-heading.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.service-image {
+  overflow: hidden;
+  position: relative;
+  background: #171719;
+}
+
+.service-image img {
+  display: block;
+  transition:
+    transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.7s ease;
+  filter: brightness(0.82);
+}
+
+.service-image:hover img {
+  transform: scale(1.08);
+  filter: brightness(1);
+}
+
+.service-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.3),
+    transparent 55%
+  );
+  transition: opacity 0.6s ease;
+}
+
+.service-image:hover::after {
+  opacity: 0;
+}
+
+.service-content h3 {
+  transition: color 0.4s ease, transform 0.4s ease;
+}
+
+.service-content:hover h3 {
+  color: #00A653;
+  transform: translateX(5px);
+}
+
+.service-number {
+  transition: letter-spacing 0.4s ease;
+}
+
+.service-content:hover .service-number {
+  letter-spacing: 0.18em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-motion,
+  .service-heading {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .service-image img,
+  .service-content h3,
+  .service-number {
+    transition: none;
+  }
+}
+
+
+/* =========================================
+   ABOUT PAGE - ANIMATED CAMERA LENS
+========================================= */
+
+.lens-stage {
+  position: relative;
+  width: 100%;
+  min-height: 380px;
+  isolation: isolate;
+  overflow: visible;
+}
+
+.lens-art {
+  position: relative;
+  width: clamp(260px, 35vw, 430px);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: lens-float 7s ease-in-out infinite;
+}
+
+/* Outer rotating rings */
+.lens-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.lens-ring-one {
+  inset: 2%;
+  border: 2px solid transparent;
+  border-top-color: #00A653;
+  border-right-color: rgba(242, 238, 230, 0.7);
+  box-shadow: 0 0 25px rgba(0, 166, 83, 0.15);
+  animation: lens-rotate 18s linear infinite;
+}
+
+.lens-ring-two {
+  inset: 12%;
+  border: 2px solid transparent;
+  border-bottom-color: #00A653;
+  border-left-color: rgba(242, 238, 230, 0.55);
+  animation: lens-rotate-reverse 13s linear infinite;
+}
+
+.lens-ring-three {
+  inset: 23%;
+  border: 1px solid rgba(0, 166, 83, 0.8);
+  box-shadow:
+    0 0 30px rgba(0, 166, 83, 0.2),
+    inset 0 0 30px rgba(0, 166, 83, 0.12);
+  animation: lens-rotate 25s linear infinite;
+}
+
+/* Inner aperture */
+.lens-aperture {
+  position: relative;
+  width: 43%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(0, 166, 83, 0.55);
+  background:
+    radial-gradient(
+      circle,
+      rgba(0, 166, 83, 0.15),
+      rgba(8, 9, 9, 0.95) 70%
+    );
+  box-shadow:
+    0 0 35px rgba(0, 166, 83, 0.25),
+    0 0 90px rgba(0, 166, 83, 0.12),
+    inset 0 0 35px rgba(0, 166, 83, 0.15);
+  animation: lens-aperture-pulse 5s ease-in-out infinite;
+}
+
+.lens-core {
+  width: 58%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      #526b60 0%,
+      #35443d 15%,
+      #18201c 38%,
+      #080909 72%,
+      #030404 100%
+    );
+  border: 1px solid rgba(0, 166, 83, 0.45);
+  box-shadow:
+    0 0 25px rgba(0, 166, 83, 0.2),
+    inset 0 0 25px rgba(0, 166, 83, 0.15);
+}
+
+/* Animation */
+@keyframes lens-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lens-rotate-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes lens-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes lens-aperture-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow:
+      0 0 35px rgba(0, 166, 83, 0.25),
+      0 0 90px rgba(0, 166, 83, 0.12),
+      inset 0 0 35px rgba(0, 166, 83, 0.15);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow:
+      0 0 45px rgba(0, 166, 83, 0.35),
+      0 0 110px rgba(0, 166, 83, 0.18),
+      inset 0 0 45px rgba(0, 166, 83, 0.2);
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .lens-stage {
+    min-height: 290px;
+  }
+
+  .lens-art {
+    width: min(75vw, 320px);
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .lens-art,
+  .lens-ring,
+  .lens-aperture {
+    animation: none;
+  }
+}
+
+/* CONTACT PAGE ANIMATIONS */
+
+.contact-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.contact-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.contact-delay-one {
+  transition-delay: 0.15s;
+}
+
+.contact-delay-two {
+  transition-delay: 0.3s;
+}
+
+.contact-delay-three {
+  transition-delay: 0.45s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-reveal,
+  .contact-delay-one,
+  .contact-delay-two,
+  .contact-delay-three {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+
+

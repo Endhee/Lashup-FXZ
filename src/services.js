@@ -1,0 +1,279 @@
+
+import './style.css'
+
+document.querySelector('#app').innerHTML = `
+  <div class="min-h-screen bg-[#171719] text-[#F2EEE6]">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 flex items-center justify-between bg-[#F7F7F7] px-6 py-4 shadow-md md:px-16">
+      <a href="index.html">
+        <img src="/images/logo.webp" alt="LASHUP-FXZ" class="h-14 w-auto object-contain" />
+      </a>
+
+      <div class="hidden items-center gap-8 text-sm text-[#072D59] md:flex">
+        <a href="index.html" class="hover:text-[#00A653]">Home</a>
+        <a href="work.html" class="hover:text-[#00A653]">Our Work</a>
+        <a href="services.html" class="font-semibold text-[#00A653]">Services</a>
+        <a href="about.html" class="hover:text-[#00A653]">About</a>
+        <a href="contact.html" class="hover:text-[#00A653]">Contact</a>
+      </div>
+
+      <a href="contact.html"
+        class="hidden bg-[#072D59] px-5 py-3 text-xs uppercase tracking-widest text-white hover:bg-[#00A653] md:block">
+        Let's Talk
+      </a>
+    </nav>
+
+    <main>
+
+      <!-- Hero -->
+      <section class="px-6 py-24 md:px-16 md:py-36">
+        <p class="text-xs uppercase tracking-[0.35em] text-[#00A653]">
+          What we bring to the table
+        </p>
+
+        <h1 class="mt-6 max-w-5xl text-5xl font-bold leading-tight md:text-8xl">
+          Creative vision.
+          <span class="text-[#00A653]">Powerful execution.</span>
+        </h1>
+
+        <div class="mt-10 flex flex-col justify-between gap-8 md:flex-row md:items-end">
+          <p class="max-w-xl text-sm leading-8 text-white/50 md:text-base">
+            From the first idea to the final frame, we create visual experiences
+            that capture attention, communicate stories and leave lasting impressions.
+          </p>
+
+          <a href="#service-list"
+            class="w-fit border-b border-[#00A653] pb-2 text-xs uppercase tracking-[0.2em] hover:text-[#00A653]">
+            Explore our services ↓
+          </a>
+        </div>
+      </section>
+
+      <!-- Service Showcase -->
+      <section id="service-list" class="bg-[#222225] px-6 py-20 md:px-16 md:py-28">
+
+        <div class="service-heading mb-16">
+          <p class="text-xs uppercase tracking-[0.3em] text-[#00A653]">
+            What we do / 01—06
+          </p>
+          <h2 class="mt-4 text-4xl font-bold md:text-6xl">
+            Our creative services.
+          </h2>
+          <p class="mt-5 max-w-xl text-sm leading-7 text-white/45">
+            Every project deserves a thoughtful approach, a creative eye
+            and attention to the smallest details.
+          </p>
+        </div>
+
+        <!-- Service 01: Photography -->
+        <div class="service-motion grid items-center gap-8 border-t border-white/10 py-12 md:grid-cols-2 md:gap-16">
+          <div class="service-image">
+            <img
+              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85"
+              alt="Editorial portrait photography"
+              class="h-[320px] w-full object-cover md:h-[430px]"
+            />
+          </div>
+
+          <div class="service-content">
+            <p class="service-number text-xs tracking-widest text-[#00A653]">01 / PHOTOGRAPHY</p>
+            <h3 class="mt-5 text-3xl font-bold md:text-5xl">
+              Moments worth remembering.
+            </h3>
+            <p class="mt-6 max-w-lg text-sm leading-8 text-white/50">
+              We capture people, products, events and meaningful moments
+              through intentional compositions and compelling imagery.
+            </p>
+            <p class="mt-6 text-xs uppercase tracking-widest text-white/40">
+              Portraits · Events · Lifestyle · Products
+            </p>
+          </div>
+        </div>
+
+        <!-- Service 02: Videography -->
+        <div class="service-motion grid items-center gap-8 border-t border-white/10 py-12 md:grid-cols-2 md:gap-16">
+          <div class="service-image md:order-2">
+            <img
+              src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1200&q=85"
+              alt="Professional video production camera"
+              class="h-[320px] w-full object-cover md:h-[430px]"
+            />
+          </div>
+
+          <div class="service-content md:order-1">
+            <p class="service-number text-xs tracking-widest text-[#00A653]">02 / VIDEOGRAPHY</p>
+            <h3 class="mt-5 text-3xl font-bold md:text-5xl">
+              Stories brought to life.
+            </h3>
+            <p class="mt-6 max-w-lg text-sm leading-8 text-white/50">
+              From events to brand campaigns, we turn ideas and experiences
+              into engaging visual stories that connect with audiences.
+            </p>
+            <p class="mt-6 text-xs uppercase tracking-widest text-white/40">
+              Events · Brand films · Promotional videos
+            </p>
+          </div>
+        </div>
+
+        <!-- Service 03: Post-production -->
+        <div class="service-motion grid items-center gap-8 border-t border-white/10 py-12 md:grid-cols-2 md:gap-16">
+          <div class="service-image">
+            <img
+              src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=85"
+              alt="Video editing workstation"
+              class="h-[320px] w-full object-cover md:h-[430px]"
+            />
+          </div>
+
+          <div class="service-content">
+            <p class="service-number text-xs tracking-widest text-[#00A653]">03 / POST-PRODUCTION</p>
+            <h3 class="mt-5 text-3xl font-bold md:text-5xl">
+              The art of the final cut.
+            </h3>
+            <p class="mt-6 max-w-lg text-sm leading-8 text-white/50">
+              We refine raw footage into polished content through thoughtful
+              editing, visual sequencing and finishing touches.
+            </p>
+            <p class="mt-6 text-xs uppercase tracking-widest text-white/40">
+              Video editing · Colour grading · Finishing
+            </p>
+          </div>
+        </div>
+
+        
+<!-- Service 04: Motion Graphics -->
+<div class="service-motion grid items-center gap-8 border-t border-white/10 py-12 md:grid-cols-2 md:gap-16">
+
+  <div class="service-image md:order-2">
+    <video
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      class="h-[320px] w-full object-cover md:h-[430px]"
+    >
+      <source
+        src="/videos/motion-graphics-demo.mp4"
+        type="video/mp4"
+      />
+      Your browser does not support this video.
+    </video>
+  </div>
+
+  <div class="service-content md:order-1">
+    <p class="service-number text-xs tracking-widest text-[#00A653]">
+      04 / MOTION GRAPHICS
+    </p>
+
+    <h3 class="mt-5 text-3xl font-bold md:text-5xl">
+      Make ideas move.
+    </h3>
+
+    <p class="mt-6 max-w-lg text-sm leading-8 text-white/50">
+      We bring visual ideas to life through motion, combining
+      design and animation to create engaging visual content
+      that communicates with impact.
+    </p>
+
+    <p class="mt-6 text-xs uppercase tracking-widest text-white/40">
+      Animated visuals · Motion design · Digital storytelling
+    </p>
+  </div>
+
+</div>
+
+        <!-- Service 05: Graphic Design -->
+        <div class="service-motion grid items-center gap-8 border-t border-white/10 py-12 md:grid-cols-2 md:gap-16">
+          <div class="service-image">
+            <img
+              src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=1200&q=85"
+              alt="Creative graphic design workspace"
+              class="h-[320px] w-full object-cover md:h-[430px]"
+            />
+          </div>
+
+          <div class="service-content">
+            <p class="service-number text-xs tracking-widest text-[#00A653]">05 / GRAPHIC DESIGN</p>
+            <h3 class="mt-5 text-3xl font-bold md:text-5xl">
+              Visuals that speak.
+            </h3>
+            <p class="mt-6 max-w-lg text-sm leading-8 text-white/50">
+              We create thoughtful visual identities and graphic materials
+              that help brands communicate clearly and stand out.
+            </p>
+            <p class="mt-6 text-xs uppercase tracking-widest text-white/40">
+              Flyers · Brand materials · Event designs
+            </p>
+          </div>
+        </div>
+
+        <!-- Service 06: Creative Production -->
+        <div class="service-motion grid items-center gap-8 border-t border-white/10 py-12 md:grid-cols-2 md:gap-16">
+          <div class="service-image md:order-2">
+            <img
+              src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85"
+              alt="Creative production planning workspace"
+              class="h-[320px] w-full object-cover md:h-[430px]"
+            />
+          </div>
+
+          <div class="service-content md:order-1">
+            <p class="service-number text-xs tracking-widest text-[#00A653]">06 / CREATIVE PRODUCTION</p>
+            <h3 class="mt-5 text-3xl font-bold md:text-5xl">
+              Ideas into experiences.
+            </h3>
+            <p class="mt-6 max-w-lg text-sm leading-8 text-white/50">
+              We bring creative concepts together through planning,
+              coordination and visual execution, helping projects move
+              from imagination to finished production.
+            </p>
+            <p class="mt-6 text-xs uppercase tracking-widest text-white/40">
+              Creative direction · Production coordination
+            </p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Contact Call to Action -->
+      <section class="bg-[#00A653] px-6 py-20 text-[#171719] md:px-16 md:py-28">
+        <p class="text-xs uppercase tracking-[0.3em]">
+          Have a project in mind?
+        </p>
+        <h2 class="mt-5 max-w-3xl text-4xl font-bold leading-tight md:text-6xl">
+          Let's create something remarkable.
+        </h2>
+        <a href="contact.html"
+          class="mt-8 inline-block border-b border-[#171719] pb-2 text-xs uppercase tracking-widest">
+          Start a conversation ↗
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="flex flex-col justify-between gap-3 bg-[#171719] px-6 py-7 text-xs text-white/40 md:flex-row md:px-16">
+      <p>© ${new Date().getFullYear()} LASHUP-FXZ. All rights reserved.</p>
+      <p>Beyond the ordinary. Beyond the frame.</p>
+    </footer>
+
+  </div>
+`
+
+// Scroll reveal animation
+const serviceObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible')
+      observer.unobserve(entry.target)
+    }
+  })
+}, {
+  threshold: 0.12
+})
+
+document.querySelectorAll('.service-motion, .service-heading').forEach((item) => {
+  serviceObserver.observe(item)
+})
