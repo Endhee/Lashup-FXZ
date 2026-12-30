@@ -15,6 +15,7 @@ document.querySelector('#app').innerHTML = `
         />
       </a>
 
+      <!-- Desktop Navigation -->
       <div class="hidden items-center gap-8 text-sm text-[#072D59] md:flex">
         <a href="index.html" class="hover:text-[#00A653]">Home</a>
         <a href="work.html" class="hover:text-[#00A653]">Our Work</a>
@@ -30,7 +31,57 @@ document.querySelector('#app').innerHTML = `
         Start a Project
       </a>
 
+      <!-- Mobile Menu Button -->
+      <button
+        id="menu-toggle"
+        type="button"
+        class="flex h-11 w-11 items-center justify-center text-[#072D59] md:hidden"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg
+          id="menu-icon"
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-7 w-7"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
     </nav>
+
+    <!-- Mobile Navigation -->
+    <div
+      id="mobile-menu"
+      class="absolute left-0 right-0 top-[88px] z-40 hidden border-t border-gray-200 bg-[#F7F7F7] px-6 py-6 shadow-lg md:hidden"
+    >
+      <div class="flex flex-col gap-5 text-sm text-[#072D59]">
+
+        <a href="index.html" class="mobile-link hover:text-[#00A653]">Home</a>
+
+        <a href="work.html" class="mobile-link hover:text-[#00A653]">Our Work</a>
+
+        <a href="services.html" class="mobile-link hover:text-[#00A653]">Services</a>
+
+        <a href="about.html" class="mobile-link hover:text-[#00A653]">About</a>
+
+        <a href="contact.html" class="mobile-link font-semibold text-[#00A653]">Contact</a>
+
+        <a
+          href="#contact-form"
+          class="mobile-link mt-2 bg-[#072D59] px-5 py-3 text-center text-xs uppercase tracking-widest text-white hover:bg-[#00A653]"
+        >
+          Start a Project
+        </a>
+
+      </div>
+    </div>
 
 
     <main>
@@ -451,6 +502,59 @@ document.querySelector('#app').innerHTML = `
 
   </div>
 `
+
+
+// Mobile Navigation
+const menuToggle = document.querySelector('#menu-toggle')
+const mobileMenu = document.querySelector('#mobile-menu')
+const menuIcon = document.querySelector('#menu-icon')
+
+menuToggle.addEventListener('click', () => {
+  const isOpen = !mobileMenu.classList.contains('hidden')
+
+  mobileMenu.classList.toggle('hidden')
+  menuToggle.setAttribute('aria-expanded', String(!isOpen))
+  menuToggle.setAttribute(
+    'aria-label',
+    isOpen ? 'Open navigation menu' : 'Close navigation menu'
+  )
+
+  menuIcon.innerHTML = isOpen
+    ? '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />'
+    : '<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />'
+})
+
+// Close menu after selecting a link
+document.querySelectorAll('.mobile-link').forEach((link) => {
+  link.addEventListener('click', () => {
+    mobileMenu.classList.add('hidden')
+    menuToggle.setAttribute('aria-expanded', 'false')
+    menuToggle.setAttribute('aria-label', 'Open navigation menu')
+
+    menuIcon.innerHTML =
+      '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />'
+  })
+})
+
+// Close menu when Escape is pressed
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    mobileMenu.classList.add('hidden')
+    menuToggle.setAttribute('aria-expanded', 'false')
+    menuToggle.setAttribute('aria-label', 'Open navigation menu')
+
+    menuIcon.innerHTML =
+      '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />'
+  }
+})
+
+// Close mobile menu when switching to desktop view
+window.addEventListener('resize', () => {
+  if (window.innerWidth >= 768) {
+    mobileMenu.classList.add('hidden')
+    menuToggle.setAttribute('aria-expanded', 'false')
+  }
+})
 
 
 // Contact Form

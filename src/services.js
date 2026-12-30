@@ -5,23 +5,64 @@ document.querySelector('#app').innerHTML = `
   <div class="min-h-screen bg-[#171719] text-[#F2EEE6]">
 
     <!-- Navigation -->
-    <nav class="sticky top-0 z-50 flex items-center justify-between bg-[#F7F7F7] px-6 py-4 shadow-md md:px-16">
-      <a href="index.html">
-        <img src="/images/logo.webp" alt="LASHUP-FXZ" class="h-14 w-auto object-contain" />
-      </a>
+    <nav class="sticky top-0 z-50 bg-[#F7F7F7] shadow-md">
 
-      <div class="hidden items-center gap-8 text-sm text-[#072D59] md:flex">
-        <a href="index.html" class="hover:text-[#00A653]">Home</a>
-        <a href="work.html" class="hover:text-[#00A653]">Our Work</a>
-        <a href="services.html" class="font-semibold text-[#00A653]">Services</a>
-        <a href="about.html" class="hover:text-[#00A653]">About</a>
-        <a href="contact.html" class="hover:text-[#00A653]">Contact</a>
+      <div class="flex items-center justify-between px-6 py-4 md:px-16">
+
+        <a href="index.html">
+          <img src="/images/logo.webp" alt="LASHUP-FXZ" class="h-14 w-auto object-contain" />
+        </a>
+
+        <!-- Desktop navigation -->
+        <div class="hidden items-center gap-8 text-sm text-[#072D59] md:flex">
+          <a href="index.html" class="hover:text-[#00A653]">Home</a>
+          <a href="work.html" class="hover:text-[#00A653]">Our Work</a>
+          <a href="services.html" class="font-semibold text-[#00A653]">Services</a>
+          <a href="about.html" class="hover:text-[#00A653]">About</a>
+          <a href="contact.html" class="hover:text-[#00A653]">Contact</a>
+        </div>
+
+        <!-- Desktop CTA -->
+        <a href="contact.html"
+          class="hidden bg-[#072D59] px-5 py-3 text-xs uppercase tracking-widest text-white hover:bg-[#00A653] md:block">
+          Let's Talk
+        </a>
+
+        <!-- Mobile menu button -->
+        <button
+          id="menu-toggle"
+          type="button"
+          class="flex h-11 w-11 items-center justify-center text-3xl text-[#072D59] md:hidden"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span id="menu-icon">☰</span>
+        </button>
+
       </div>
 
-      <a href="contact.html"
-        class="hidden bg-[#072D59] px-5 py-3 text-xs uppercase tracking-widest text-white hover:bg-[#00A653] md:block">
-        Let's Talk
-      </a>
+      <!-- Mobile navigation -->
+      <div
+        id="mobile-menu"
+        class="hidden border-t border-gray-200 bg-[#F7F7F7] px-6 pb-6 pt-3 md:hidden"
+      >
+        <div class="flex flex-col gap-5 text-sm text-[#072D59]">
+
+          <a href="index.html" class="mobile-link py-1 hover:text-[#00A653]">Home</a>
+          <a href="work.html" class="mobile-link py-1 hover:text-[#00A653]">Our Work</a>
+          <a href="services.html" class="mobile-link py-1 font-semibold text-[#00A653]">Services</a>
+          <a href="about.html" class="mobile-link py-1 hover:text-[#00A653]">About</a>
+          <a href="contact.html" class="mobile-link py-1 hover:text-[#00A653]">Contact</a>
+
+          <a href="contact.html"
+            class="mobile-link mt-2 bg-[#072D59] px-5 py-3 text-center text-xs uppercase tracking-widest text-white transition hover:bg-[#00A653]">
+            Let's Talk
+          </a>
+
+        </div>
+      </div>
+
     </nav>
 
     <main>
@@ -141,48 +182,47 @@ document.querySelector('#app').innerHTML = `
           </div>
         </div>
 
-        
-<!-- Service 04: Motion Graphics -->
-<div class="service-motion grid items-center gap-8 border-t border-white/10 py-12 md:grid-cols-2 md:gap-16">
+        <!-- Service 04: Motion Graphics -->
+        <div class="service-motion grid items-center gap-8 border-t border-white/10 py-12 md:grid-cols-2 md:gap-16">
 
-  <div class="service-image md:order-2">
-    <video
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="metadata"
-      class="h-[320px] w-full object-cover md:h-[430px]"
-    >
-      <source
-        src="/videos/motion-graphics-demo.mp4"
-        type="video/mp4"
-      />
-      Your browser does not support this video.
-    </video>
-  </div>
+          <div class="service-image md:order-2">
+            <video
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              class="h-[320px] w-full object-cover md:h-[430px]"
+            >
+              <source
+                src="/videos/motion-graphics-demo.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support this video.
+            </video>
+          </div>
 
-  <div class="service-content md:order-1">
-    <p class="service-number text-xs tracking-widest text-[#00A653]">
-      04 / MOTION GRAPHICS
-    </p>
+          <div class="service-content md:order-1">
+            <p class="service-number text-xs tracking-widest text-[#00A653]">
+              04 / MOTION GRAPHICS
+            </p>
 
-    <h3 class="mt-5 text-3xl font-bold md:text-5xl">
-      Make ideas move.
-    </h3>
+            <h3 class="mt-5 text-3xl font-bold md:text-5xl">
+              Make ideas move.
+            </h3>
 
-    <p class="mt-6 max-w-lg text-sm leading-8 text-white/50">
-      We bring visual ideas to life through motion, combining
-      design and animation to create engaging visual content
-      that communicates with impact.
-    </p>
+            <p class="mt-6 max-w-lg text-sm leading-8 text-white/50">
+              We bring visual ideas to life through motion, combining
+              design and animation to create engaging visual content
+              that communicates with impact.
+            </p>
 
-    <p class="mt-6 text-xs uppercase tracking-widest text-white/40">
-      Animated visuals · Motion design · Digital storytelling
-    </p>
-  </div>
+            <p class="mt-6 text-xs uppercase tracking-widest text-white/40">
+              Animated visuals · Motion design · Digital storytelling
+            </p>
+          </div>
 
-</div>
+        </div>
 
         <!-- Service 05: Graphic Design -->
         <div class="service-motion grid items-center gap-8 border-t border-white/10 py-12 md:grid-cols-2 md:gap-16">
@@ -261,6 +301,48 @@ document.querySelector('#app').innerHTML = `
 
   </div>
 `
+
+// Mobile navigation
+const menuToggle = document.querySelector('#menu-toggle')
+const mobileMenu = document.querySelector('#mobile-menu')
+const menuIcon = document.querySelector('#menu-icon')
+const mobileLinks = document.querySelectorAll('.mobile-link')
+
+function closeMobileMenu() {
+  mobileMenu.classList.add('hidden')
+  menuToggle.setAttribute('aria-expanded', 'false')
+  menuToggle.setAttribute('aria-label', 'Open navigation menu')
+  menuIcon.textContent = '☰'
+}
+
+menuToggle.addEventListener('click', () => {
+  const isOpen = menuToggle.getAttribute('aria-expanded') === 'true'
+
+  if (isOpen) {
+    closeMobileMenu()
+  } else {
+    mobileMenu.classList.remove('hidden')
+    menuToggle.setAttribute('aria-expanded', 'true')
+    menuToggle.setAttribute('aria-label', 'Close navigation menu')
+    menuIcon.textContent = '✕'
+  }
+})
+
+mobileLinks.forEach((link) => {
+  link.addEventListener('click', closeMobileMenu)
+})
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    closeMobileMenu()
+  }
+})
+
+window.addEventListener('resize', () => {
+  if (window.innerWidth >= 768) {
+    closeMobileMenu()
+  }
+})
 
 // Scroll reveal animation
 const serviceObserver = new IntersectionObserver((entries, observer) => {
