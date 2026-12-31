@@ -223,7 +223,7 @@ document.querySelector('#app').innerHTML = `
             <div class="aspect-[2/3] overflow-hidden bg-[#222225]">
 
               <img
-                src="${import.meta.env.BASE_URL}images/IMG-20231009-WA0048.jpg
+                src="${import.meta.env.BASE_URL}images/IMG-20231009-WA0048.jpg"
                 alt="Johnson Abasiama, Founder and Creative Director of LASHUP-FXZ"
                 class="h-full w-full object-cover object-center"
               />
