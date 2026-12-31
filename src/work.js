@@ -10,7 +10,7 @@ document.querySelector('#app').innerHTML = `
       <div class="flex items-center justify-between px-6 py-4 md:px-16">
 
         <a href="index.html">
-          <img src="/images/logo.webp" alt="LASHUP-FXZ" class="h-14 w-auto object-contain" />
+          <img src="${import.meta.env.BASE_URL}images/logo.webp" alt="LASHUP-FXZ" class="h-14 w-auto object-contain" />
         </a>
 
         <!-- Desktop navigation -->
@@ -119,7 +119,7 @@ document.querySelector('#app').innerHTML = `
 
             <div class="design-card">
               <div class="design-image">
-                <img src="/images/event-flyer.jpg"
+                <img src="${import.meta.env.BASE_URL}images/event-flyer.jpg"
                   alt="The Glorious Marriage couples' dinner event flyer" />
               </div>
               <p class="mt-3 text-sm text-white/60">01 — Event Flyer</p>
@@ -127,7 +127,7 @@ document.querySelector('#app').innerHTML = `
 
             <div class="design-card">
               <div class="design-image">
-                <img src="/images/event-programme.jpg"
+                <img src="${import.meta.env.BASE_URL}images/event-programme.jpg"
                   alt="The Glorious Marriage couples' dinner event programme" />
               </div>
               <p class="mt-3 text-sm text-white/60">02 — Event Programme</p>

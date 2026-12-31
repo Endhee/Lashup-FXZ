@@ -8,7 +8,7 @@ document.querySelector('#app').innerHTML = `
     <nav class="sticky top-0 z-50 flex items-center justify-between bg-[#F7F7F7] px-6 py-4 shadow-md md:px-16">
 
       <a href="index.html">
-        <img src="/images/logo.webp" alt="LASHUP-FXZ" class="h-14 w-auto object-contain" />
+        <img src="${import.meta.env.BASE_URL}images/logo.webp" alt="LASHUP-FXZ" class="h-14 w-auto object-contain" />
       </a>
 
       <!-- Desktop Navigation -->
@@ -223,7 +223,7 @@ document.querySelector('#app').innerHTML = `
             <div class="aspect-[2/3] overflow-hidden bg-[#222225]">
 
               <img
-                src="/images/IMG-20231009-WA0048.jpg"
+                src="${import.meta.env.BASE_URL}images/IMG-20231009-WA0048.jpg
                 alt="Johnson Abasiama, Founder and Creative Director of LASHUP-FXZ"
                 class="h-full w-full object-cover object-center"
               />

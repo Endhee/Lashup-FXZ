@@ -10,7 +10,7 @@ document.querySelector('#app').innerHTML = `
       <div class="flex items-center justify-between px-6 py-4 md:px-16">
 
         <a href="index.html">
-          <img src="/images/logo.webp" alt="LASHUP-FXZ" class="h-14 w-auto object-contain" />
+          <img src="${import.meta.env.BASE_URL}images/logo.webp" alt="LASHUP-FXZ" class="h-14 w-auto object-contain" />
         </a>
 
         <!-- Desktop navigation -->
@@ -195,7 +195,7 @@ document.querySelector('#app').innerHTML = `
               class="h-[320px] w-full object-cover md:h-[430px]"
             >
               <source
-                src="/videos/motion-graphics-demo.mp4"
+                src="${import.meta.env.BASE_URL}videos/motion-graphics-demo.mp4"
                 type="video/mp4"
               />
               Your browser does not support this video.

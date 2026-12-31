@@ -11,7 +11,7 @@ document.querySelector('#app').innerHTML = `
 
         <a href="index.html" class="flex items-center">
           <img
-            src="/images/logo.webp"
+            src="${import.meta.env.BASE_URL}images/logo.webp"
             alt="LASHUP-FXZ"
             class="h-14 w-auto object-contain"
           />
