@@ -21,7 +21,9 @@ body {
   background: #f2eee6;
 }
 
-/* Hero text entrance */
+/* =========================================
+   HOMEPAGE — HERO TEXT ANIMATIONS
+========================================= */
 
 .hero-reveal {
   opacity: 0;
@@ -52,13 +54,16 @@ body {
   }
 }
 
-/* Hero visual frame */
+/* =========================================
+   HOMEPAGE — HERO VISUAL CAROUSEL
+========================================= */
 
 .hero-visual {
   animation: visual-entrance 1.2s ease 0.5s both;
 }
 
 .visual-frame {
+  position: relative;
   width: 100%;
   aspect-ratio: 5 / 5.5;
   max-height: 620px;
@@ -75,9 +80,9 @@ body {
 }
 
 .hero-slide.active {
+  z-index: 2;
   opacity: 1;
   visibility: visible;
-  z-index: 2;
 }
 
 .hero-slide img {
@@ -116,7 +121,7 @@ body {
   );
 }
 
-/* Captions */
+/* Carousel captions */
 
 .visual-caption {
   position: absolute;
@@ -147,7 +152,7 @@ body {
   font-size: 13px;
 }
 
-/* Progress indicators */
+/* Carousel progress indicators */
 
 .visual-progress {
   display: flex;
@@ -168,7 +173,7 @@ body {
   background: #00A653;
 }
 
-/* Entrance animation */
+/* Hero visual entrance */
 
 @keyframes visual-entrance {
   from {
@@ -182,7 +187,7 @@ body {
   }
 }
 
-/* Mobile layout */
+/* Homepage mobile layout */
 
 @media (max-width: 767px) {
   .hero-section {
@@ -210,27 +215,11 @@ body {
   }
 }
 
-/* Reduced motion accessibility */
+/* =========================================
+   PORTFOLIO PAGE
+========================================= */
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-reveal,
-  .hero-visual {
-    opacity: 1;
-    transform: none;
-    animation: none;
-  }
-
-  .hero-slide.active img {
-    animation: none;
-  }
-
-  .hero-slide,
-  .progress-line {
-    transition: none;
-  }
-}
-
-/* Portfolio graphic design images */
+/* Graphic design images */
 
 .design-image {
   position: relative;
@@ -253,7 +242,7 @@ body {
   transition: transform 0.5s ease;
 }
 
-/* Portfolio photography and videography */
+/* Photography and videography */
 
 .preview-image {
   width: 100%;
@@ -271,7 +260,7 @@ body {
   transition: transform 0.5s ease;
 }
 
-/* Keep the full portrait visible inside a square frame */
+/* Keep full portrait visible */
 
 .portrait-preview img {
   object-fit: contain;
@@ -311,97 +300,9 @@ body {
   }
 }
 
-/* SERVICES PAGE — MOTION EFFECTS */
-
-/* Initial reveal state */
-.service-motion {
-  opacity: 0;
-  transform: translateY(45px);
-  transition:
-    opacity 0.9s ease,
-    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-/* Reveal when visible */
-.service-motion.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Image animation */
-.service-image {
-  overflow: hidden;
-  position: relative;
-}
-
-.service-image img {
-  transition:
-    transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1),
-    filter 0.8s ease;
-  filter: brightness(0.85);
-}
-
-.service-image:hover img {
-  transform: scale(1.08);
-  filter: brightness(1);
-}
-
-/* Subtle image overlay */
-.service-image::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.25),
-    transparent 55%
-  );
-  opacity: 0.7;
-  transition: opacity 0.6s ease;
-  pointer-events: none;
-}
-
-.service-image:hover::after {
-  opacity: 0;
-}
-
-/* Text hover movement */
-.service-content h3 {
-  transition: color 0.4s ease, transform 0.4s ease;
-}
-
-.service-content:hover h3 {
-  color: #00A653;
-  transform: translateX(5px);
-}
-
-/* Service number accent */
-.service-number {
-  display: inline-block;
-  transition: transform 0.4s ease, letter-spacing 0.4s ease;
-}
-
-.service-content:hover .service-number {
-  transform: translateX(5px);
-  letter-spacing: 0.18em;
-}
-
-/* Respect reduced-motion preferences */
-@media (prefers-reduced-motion: reduce) {
-  .service-motion {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .service-image img,
-  .service-content h3,
-  .service-number {
-    transition: none;
-  }
-}
-
-/* SERVICES PAGE MOTION */
+/* =========================================
+   SERVICES PAGE — MOTION EFFECTS
+========================================= */
 
 .service-motion,
 .service-heading {
@@ -418,9 +319,11 @@ body {
   transform: translateY(0);
 }
 
+/* Service images */
+
 .service-image {
-  overflow: hidden;
   position: relative;
+  overflow: hidden;
   background: #171719;
 }
 
@@ -436,6 +339,8 @@ body {
   transform: scale(1.08);
   filter: brightness(1);
 }
+
+/* Service image overlay */
 
 .service-image::after {
   content: '';
@@ -454,6 +359,8 @@ body {
   opacity: 0;
 }
 
+/* Service text hover */
+
 .service-content h3 {
   transition: color 0.4s ease, transform 0.4s ease;
 }
@@ -463,53 +370,56 @@ body {
   transform: translateX(5px);
 }
 
+/* Service numbers */
+
 .service-number {
-  transition: letter-spacing 0.4s ease;
+  display: inline-block;
+  transition: letter-spacing 0.4s ease, transform 0.4s ease;
 }
 
 .service-content:hover .service-number {
+  transform: translateX(5px);
   letter-spacing: 0.18em;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .service-motion,
-  .service-heading {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .service-image img,
-  .service-content h3,
-  .service-number {
-    transition: none;
-  }
-}
-
-
 /* =========================================
-   ABOUT PAGE - ANIMATED CAMERA LENS
+   ABOUT PAGE — ANIMATED CAMERA LENS
 ========================================= */
+
+
+/* CAMERA LENS */
 
 .lens-stage {
   position: relative;
   width: 100%;
   min-height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   isolation: isolate;
   overflow: visible;
 }
 
 .lens-art {
   position: relative;
-  width: clamp(260px, 35vw, 430px);
-  aspect-ratio: 1;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: clamp(260px, 35vw, 430px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 25%, #53677A 0%, #1C344D 32%, #081B30 72%, #04101D 100%);
+  border: 5px solid #183C5B;
+  box-shadow:
+    0 25px 55px rgba(7, 45, 89, 0.22),
+    0 0 0 8px rgba(7, 45, 89, 0.06),
+    inset 0 0 25px rgba(255, 255, 255, 0.12);
   animation: lens-float 7s ease-in-out infinite;
 }
 
-/* Outer rotating rings */
+/* Metallic Outer Rings */
+
 .lens-ring {
   position: absolute;
   border-radius: 50%;
@@ -518,10 +428,14 @@ body {
 
 .lens-ring-one {
   inset: 2%;
-  border: 2px solid transparent;
+  border: 3px solid transparent;
   border-top-color: #00A653;
-  border-right-color: rgba(242, 238, 230, 0.7);
-  box-shadow: 0 0 25px rgba(0, 166, 83, 0.15);
+  border-right-color: #A9BAC8;
+  border-bottom-color: #314D66;
+  border-left-color: #A9BAC8;
+  box-shadow:
+    0 0 18px rgba(0, 166, 83, 0.25),
+    inset 0 0 12px rgba(255, 255, 255, 0.08);
   animation: lens-rotate 18s linear infinite;
 }
 
@@ -529,39 +443,45 @@ body {
   inset: 12%;
   border: 2px solid transparent;
   border-bottom-color: #00A653;
-  border-left-color: rgba(242, 238, 230, 0.55);
+  border-left-color: #8197AA;
+  border-top-color: #314D66;
+  border-right-color: #8197AA;
+  box-shadow: inset 0 0 15px rgba(0, 166, 83, 0.12);
   animation: lens-rotate-reverse 13s linear infinite;
 }
 
 .lens-ring-three {
   inset: 23%;
-  border: 1px solid rgba(0, 166, 83, 0.8);
+  border: 3px solid #58758F;
   box-shadow:
-    0 0 30px rgba(0, 166, 83, 0.2),
-    inset 0 0 30px rgba(0, 166, 83, 0.12);
+    0 0 0 5px rgba(7, 45, 89, 0.35),
+    0 0 25px rgba(0, 166, 83, 0.22),
+    inset 0 0 20px rgba(0, 166, 83, 0.16);
   animation: lens-rotate 25s linear infinite;
 }
 
-/* Inner aperture */
+/* Inner Aperture */
+
 .lens-aperture {
   position: relative;
-  width: 43%;
-  aspect-ratio: 1;
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid rgba(0, 166, 83, 0.55);
-  background:
-    radial-gradient(
-      circle,
-      rgba(0, 166, 83, 0.15),
-      rgba(8, 9, 9, 0.95) 70%
-    );
+  width: 43%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid #00A653;
+  background: radial-gradient(
+    circle,
+    #314C60 0%,
+    #102A40 45%,
+    #061321 78%,
+    #02080E 100%
+  );
   box-shadow:
-    0 0 35px rgba(0, 166, 83, 0.25),
-    0 0 90px rgba(0, 166, 83, 0.12),
-    inset 0 0 35px rgba(0, 166, 83, 0.15);
+    0 0 25px rgba(0, 166, 83, 0.3),
+    0 0 55px rgba(0, 166, 83, 0.12),
+    inset 0 0 30px rgba(0, 0, 0, 0.8);
   animation: lens-aperture-pulse 5s ease-in-out infinite;
 }
 
@@ -569,26 +489,28 @@ body {
   width: 58%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background:
-    radial-gradient(
-      circle at 35% 30%,
-      #526b60 0%,
-      #35443d 15%,
-      #18201c 38%,
-      #080909 72%,
-      #030404 100%
-    );
-  border: 1px solid rgba(0, 166, 83, 0.45);
+  border: 2px solid #52758C;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #8BA8B8 0%,
+    #45677D 15%,
+    #19364B 38%,
+    #071522 72%,
+    #02070D 100%
+  );
   box-shadow:
-    0 0 25px rgba(0, 166, 83, 0.2),
-    inset 0 0 25px rgba(0, 166, 83, 0.15);
+    0 0 25px rgba(0, 166, 83, 0.25),
+    inset 0 0 25px rgba(0, 0, 0, 0.8);
 }
 
-/* Animation */
+
+/* Lens animations */
+
 @keyframes lens-rotate {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -598,6 +520,7 @@ body {
   from {
     transform: rotate(360deg);
   }
+
   to {
     transform: rotate(0deg);
   }
@@ -607,6 +530,7 @@ body {
   0%, 100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-16px);
   }
@@ -620,6 +544,7 @@ body {
       0 0 90px rgba(0, 166, 83, 0.12),
       inset 0 0 35px rgba(0, 166, 83, 0.15);
   }
+
   50% {
     transform: scale(1.05);
     box-shadow:
@@ -629,7 +554,8 @@ body {
   }
 }
 
-/* Mobile */
+/* Lens mobile layout */
+
 @media (max-width: 767px) {
   .lens-stage {
     min-height: 290px;
@@ -640,16 +566,9 @@ body {
   }
 }
 
-/* Reduced motion accessibility */
-@media (prefers-reduced-motion: reduce) {
-  .lens-art,
-  .lens-ring,
-  .lens-aperture {
-    animation: none;
-  }
-}
-
-/* CONTACT PAGE ANIMATIONS */
+/* =========================================
+   CONTACT PAGE — ANIMATIONS
+========================================= */
 
 .contact-reveal {
   opacity: 0;
@@ -674,7 +593,46 @@ body {
   transition-delay: 0.45s;
 }
 
+/* =========================================
+   ACCESSIBILITY — REDUCED MOTION
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
+  .hero-reveal,
+  .hero-visual {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .hero-slide.active img {
+    animation: none;
+  }
+
+  .hero-slide,
+  .progress-line {
+    transition: none;
+  }
+
+  .service-motion,
+  .service-heading {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .service-image img,
+  .service-content h3,
+  .service-number {
+    transition: none;
+  }
+
+  .lens-art,
+  .lens-ring,
+  .lens-aperture {
+    animation: none;
+  }
+
   .contact-reveal,
   .contact-delay-one,
   .contact-delay-two,
@@ -684,6 +642,4 @@ body {
     transition: none;
   }
 }
-
-
 
